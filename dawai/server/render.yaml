@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: dawai-server
+    runtime: node
+    plan: starter
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: dawai-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DB_FILE
+        value: /data/dawai.sqlite
+      - key: PORT
+        value: 8787
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
